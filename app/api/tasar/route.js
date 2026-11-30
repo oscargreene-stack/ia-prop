@@ -1312,8 +1312,13 @@ RESPONDE SOLO con JSON válido en UNA SOLA LÍNEA sin saltos dentro de strings:
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 3000,
+        // Sonnet 4.5 fue retirado por Anthropic el 30-nov-2026 → Sonnet 5.5.
+        // between_tools = sin razonamiento previo (mismo comportamiento que 4.5).
+        // max_tokens sube porque el tokenizador nuevo cuenta ~30% más tokens.
+        model: 'claude-sonnet-5-5',
+        max_tokens: 5000,
+        thinking: { type: 'between_tools' },
+        output_config: { effort: 'medium' },
         system: systemPrompt,
         messages: [{ role: 'user', content: `Tasa esta propiedad:\n\n${detalles}${comparablesTexto}${valorTexto}${normativaTexto}${sectorTexto}` }],
       }),
