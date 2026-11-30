@@ -123,8 +123,13 @@ Responde en texto natural en español. NO uses JSON. NO uses markdown excesivo (
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-5',
-        max_tokens: 1024,
+        // Sonnet 4.5 fue retirado por Anthropic el 30-nov-2026 → Sonnet 5.5.
+        // between_tools = sin razonamiento previo (mismo comportamiento que 4.5).
+        // max_tokens sube porque el tokenizador nuevo cuenta ~30% más tokens.
+        model: 'claude-sonnet-5-5',
+        max_tokens: 1600,
+        thinking: { type: 'between_tools' },
+        output_config: { effort: 'medium' },
         system: systemPrompt,
         messages,
       }),
