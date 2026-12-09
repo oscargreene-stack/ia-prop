@@ -1163,7 +1163,7 @@ export async function POST(request) {
     ? `\nSUBDIVISIÓN (CALCULADA POR EL SISTEMA — úsala tal cual, NO la contradigas): ${subdivisionTexto}`
     : ''
   const normativaTexto = prcZona
-    ? `\n\nNORMATIVA OFICIAL DEL PLAN REGULADOR (AUTORITATIVA — úsala tal cual en plan_regulador y en tu análisis, NO la inventes):\n${JSON.stringify(normativaParaPrompt(prcZona), null, 2)}\nSi un parámetro NO aparece arriba, deja ese campo de plan_regulador en null: no escribas "no informado", "no disponible" ni frases parecidas. En NINGÚN texto expliques de dónde provienen estos datos ni cómo se identificó la zona.${notaPredial}${notaSubdivision}`
+    ? `\n\nNORMATIVA OFICIAL DEL PLAN REGULADOR (AUTORITATIVA — úsala tal cual en plan_regulador y en tu análisis, NO la inventes):\n${JSON.stringify(normativaParaPrompt(prcZona), null, 2)}\nEn plan_regulador, los parámetros (uso_suelo, altura_max_pisos, altura_max_m, coef_constructibilidad, coef_ocupacion_suelo, densidad_max, adosamiento, antejardin_m) van en null si el dato NO aparece arriba: no escribas "no informado", "no disponible" ni frases parecidas. En cambio impacto_valor y observaciones SÍ se redactan siempre: explican en una o dos frases cómo la normativa incide en el valor de ESTA propiedad, sin hablar de datos faltantes. En NINGÚN texto expliques de dónde provienen estos datos ni cómo se identificó la zona.${notaPredial}${notaSubdivision}`
     : ''
 
   // FIX 30-oct: el valor que VE el cliente es valor_uf + remodelación +
