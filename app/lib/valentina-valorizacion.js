@@ -26,11 +26,29 @@ export function parseExpectativaUF(precioIdea, ufClp = UF_CLP) {
 const TOL_BAJO = 0.97
 const TOL_SOBRE = 1.10
 
+// Ramos:
+//   'alineado'      la cifra está DENTRO del rango que se muestra en pantalla.
+//   'apenas_sobre'  queda sobre el techo, hasta 10%: se dice que está sobre el rango.
+//   'apenas_bajo'   queda bajo el piso, hasta 3%: se dice que está bajo el rango.
+//   'sobre'/'bajo'  fuera de esas tolerancias.
+// FIX 9-dic-2026: antes todo lo que caía entre -3% y +10% era 'alineado' y el
+// mensaje afirmaba "tu cifra cae precisamente dentro de ese rango" aunque no lo
+// estuviera (caso real: 35.000 UF frente a un rango 28.094–32.324, mientras la
+// tarjeta de recomendación decía que excedía el techo).
+// Se compara contra los límites REDONDEADOS, que son los que ve el cliente.
 export function seleccionarRamo(expectativaUF, bandaMinUF, bandaMaxUF) {
   if (expectativaUF == null || !isFinite(expectativaUF) || expectativaUF <= 0) return 'sin_idea'
   if (expectativaUF < bandaMinUF * TOL_BAJO) return 'bajo'
   if (expectativaUF > bandaMaxUF * TOL_SOBRE) return 'sobre'
+  if (expectativaUF < Math.round(bandaMinUF)) return 'apenas_bajo'
+  if (expectativaUF > Math.round(bandaMaxUF)) return 'apenas_sobre'
   return 'alineado'
+}
+
+// "8%" o "menos de 1%": cuánto se aleja la cifra del límite del rango.
+const pctFuera = (expectativaUF, limiteUF) => {
+  const p = Math.round(Math.abs(expectativaUF / limiteUF - 1) * 100)
+  return p < 1 ? 'menos de 1%' : `${p}%`
 }
 
 function notaConfianza({ tipo, confianza }) {
@@ -50,6 +68,12 @@ export function valorizacionValentina(d) {
     precioSugeridoUF, comparables = [], confianza, expectativaUF,
   } = d
 
+  // Sin un rango numérico válido no se afirma nada sobre el rango (antes salía
+  // "entre NaN y NaN UF… tu cifra cae precisamente dentro de ese rango").
+  if (!(isFinite(bandaMinUF) && isFinite(bandaMaxUF) && bandaMinUF > 0 && bandaMaxUF >= bandaMinUF)) {
+    return { ramo: 'sin_rango', mensajes: [] }
+  }
+
   const ramo = seleccionarRamo(expectativaUF, bandaMinUF, bandaMaxUF)
   const comps = compsInline(comparables)
   const tieneComps = comps.length > 0
@@ -60,6 +84,20 @@ export function valorizacionValentina(d) {
   if (ramo === 'alineado') {
     mensajes = [
       `Tienes un excelente criterio. Las ventas reales de propiedades comparables en ${comuna} sitúan hoy a la tuya entre ${bandaTxt}, y tu cifra cae precisamente dentro de ese rango. Es la posición ideal: un precio atractivo para el comprador y sólido para cerrar sin dilaciones.`,
+    ]
+  } else if (ramo === 'apenas_sobre') {
+    mensajes = [
+      tieneComps
+        ? `Te muestro el dato concreto. Las ventas reales de propiedades comparables en ${comuna} — ${comps} — sitúan hoy a la tuya entre ${bandaTxt}.`
+        : `Te muestro el dato concreto. Las ventas reales registradas en ${comuna} sitúan hoy a tu propiedad entre ${bandaTxt}.`,
+      `Tu cifra (${uf(expectativaUF)}) queda sobre ese rango: ${pctFuera(expectativaUF, bandaMaxUF)} por encima del techo. No es una distancia grande, pero salir sobre el mercado suele alargar la venta. Mi recomendación es publicar cerca de ${uf(precioSugeridoUF)}.`,
+    ]
+  } else if (ramo === 'apenas_bajo') {
+    mensajes = [
+      tieneComps
+        ? `Te muestro el dato concreto. Las ventas reales de propiedades comparables en ${comuna} — ${comps} — sitúan hoy a la tuya entre ${bandaTxt}.`
+        : `Te muestro el dato concreto. Las ventas reales registradas en ${comuna} sitúan hoy a tu propiedad entre ${bandaTxt}.`,
+      `Tu cifra (${uf(expectativaUF)}) queda bajo ese rango: ${pctFuera(expectativaUF, bandaMinUF)} por debajo del piso. Hay espacio para salir más arriba; podríamos publicar cerca de ${uf(precioSugeridoUF)}.`,
     ]
   } else if (ramo === 'sobre') {
     mensajes = [

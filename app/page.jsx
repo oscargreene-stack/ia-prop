@@ -18,7 +18,7 @@ const TIPOS = [
   { id:'comercial',    label:'Comercial',    icon:'🏪' },
 ]
 
-const COMUNAS_RM = ['Cerrillos','Cerro Navia','Conchalí','El Bosque','Estación Central','Huechuraba','Independencia','La Cisterna','La Florida','La Granja','La Pintana','La Reina','Las Condes','Lo Barnechea','Lo Espejo','Lo Prado','Macul','Maipú','Ñuñoa','Peñalolén','Providencia','Pudahuel','Puente Alto','Quilicura','Quinta Normal','Recoleta','Renca','San Bernardo','San Joaquín','San Miguel','San Ramón','Santiago','Vitacura']
+const COMUNAS_RM = ['Cerrillos','Cerro Navia','Colina','Conchalí','El Bosque','Estación Central','Huechuraba','Independencia','La Cisterna','La Florida','La Granja','La Pintana','La Reina','Las Condes','Lo Barnechea','Lo Espejo','Lo Prado','Macul','Maipú','Ñuñoa','Peñalolén','Providencia','Pudahuel','Puente Alto','Quilicura','Quinta Normal','Recoleta','Renca','San Bernardo','San Joaquín','San Miguel','San Ramón','Santiago','Vitacura']
 
 // ─── Flujos por tipo ─────────────────────────────────────────────────────────
 const FLUJOS = {
@@ -1075,7 +1075,7 @@ function ChatVendedor({ onBack }) {
               <div className="tas-section-title">📋 Plan Regulador — {pr.zona || ''}{pr.nombre_zona && pr.nombre_zona !== pr.zona ? ' · ' + pr.nombre_zona : ''}</div>
               <div className="plan-grid">
                 {pr.uso_suelo && <div className="plan-item"><div className="plan-label">Uso de suelo</div><div className="plan-val">{pr.uso_suelo}</div></div>}
-                {pr.altura_max_pisos && <div className="plan-item"><div className="plan-label">Altura máx.</div><div className="plan-val">{pr.altura_max_pisos} pisos{pr.altura_max_m ? ` / ${pr.altura_max_m}m` : ''}</div></div>}
+                {pr.altura_max_pisos > 0 && <div className="plan-item"><div className="plan-label">Altura máx.</div><div className="plan-val">{pr.altura_max_pisos} pisos{pr.altura_max_m ? ` / ${pr.altura_max_m}m` : ''}</div></div>}
                 {pr.coef_constructibilidad && <div className="plan-item"><div className="plan-label">Constructibilidad</div><div className="plan-val">{pr.coef_constructibilidad}</div></div>}
                 {pr.coef_ocupacion_suelo && <div className="plan-item"><div className="plan-label">Ocup. suelo</div><div className="plan-val">{pr.coef_ocupacion_suelo}</div></div>}
                 {pr.densidad_max && <div className="plan-item"><div className="plan-label">Densidad máx.</div><div className="plan-val">{pr.densidad_max}</div></div>}
@@ -1778,7 +1778,7 @@ const FC_CARACT = [
   { id: 'gimnasio', label: 'Gimnasio' },
   { id: 'conserje', label: 'Conserje 24/7' },
 ]
-const FC_COMUNAS = ['Cerrillos','Cerro Navia','Conchalí','El Bosque','Estación Central','Huechuraba','Independencia','La Cisterna','La Florida','La Granja','La Pintana','La Reina','Las Condes','Lo Barnechea','Lo Espejo','Lo Prado','Macul','Maipú','Ñuñoa','Peñalolén','Providencia','Pudahuel','Puente Alto','Quilicura','Quinta Normal','Recoleta','Renca','San Bernardo','San Joaquín','San Miguel','San Ramón','Santiago','Vitacura']
+const FC_COMUNAS = ['Cerrillos','Cerro Navia','Colina','Conchalí','El Bosque','Estación Central','Huechuraba','Independencia','La Cisterna','La Florida','La Granja','La Pintana','La Reina','Las Condes','Lo Barnechea','Lo Espejo','Lo Prado','Macul','Maipú','Ñuñoa','Peñalolén','Providencia','Pudahuel','Puente Alto','Quilicura','Quinta Normal','Recoleta','Renca','San Bernardo','San Joaquín','San Miguel','San Ramón','Santiago','Vitacura']
 
 // Barrios de NORMATIVA HOMOGÉNEA por comuna (piloto Las Condes). Cada barrio agrupa
 // sectores con misma subdivisión predial mínima, densidad y constructibilidad, por lo
