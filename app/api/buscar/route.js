@@ -67,7 +67,8 @@ ${JSON.stringify(perfil, null, 2)}
 MAPA DE COMUNAS COLINDANTES (usa esto para sugerir alternativas cercanas):
 - Vitacura: Las Condes, Lo Barnechea, Providencia, Huechuraba
 - Las Condes: Vitacura, Lo Barnechea, La Reina, Peñalolén, Providencia
-- Lo Barnechea: Vitacura, Las Condes, Huechuraba
+- Lo Barnechea: Vitacura, Las Condes, Huechuraba, Colina
+- Colina: Lo Barnechea, Huechuraba, Quilicura
 - Providencia: Las Condes, Ñuñoa, Santiago, Recoleta, Huechuraba
 - Ñuñoa: Providencia, La Reina, Macul, San Joaquín, Santiago
 - La Reina: Las Condes, Ñuñoa, Peñalolén, Macul
@@ -77,7 +78,7 @@ MAPA DE COMUNAS COLINDANTES (usa esto para sugerir alternativas cercanas):
 - San Miguel: Santiago, San Joaquín, La Cisterna, Pedro Aguirre Cerda
 - Santiago: Providencia, Ñuñoa, San Joaquín, San Miguel, Recoleta, Independencia, Estación Central
 - Maipú: Pudahuel, Cerrillos, Estación Central, Cerro Navia
-- Huechuraba: Vitacura, Lo Barnechea, Providencia, Quilicura, Recoleta
+- Huechuraba: Vitacura, Lo Barnechea, Providencia, Quilicura, Recoleta, Colina
 
 CÓMO RESPONDER:
 1. Sé conversacional, cálida y directa. No hagas listas interminables — responde de forma natural.

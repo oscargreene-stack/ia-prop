@@ -21,6 +21,7 @@ import {
 } from '../../lib/tasacion-core.js'
 import { indiceMercado } from '../../lib/indice-mercado.js'
 import { COD_COMUNA, normalizaComuna } from '../../lib/comunas.js'
+import { obsBasePredial, normativaParaPrompt, limpiarPlanRegulador } from '../../lib/plan-regulador-texto.js'
 
 export const maxDuration = 60
 
@@ -1162,7 +1163,7 @@ export async function POST(request) {
     ? `\nSUBDIVISIÓN (CALCULADA POR EL SISTEMA — úsala tal cual, NO la contradigas): ${subdivisionTexto}`
     : ''
   const normativaTexto = prcZona
-    ? `\n\nNORMATIVA OFICIAL DEL PLAN REGULADOR (AUTORITATIVA — úsala tal cual en plan_regulador y en tu análisis, NO la inventes):\n${JSON.stringify({ zona: prcZona.zona, nombre_zona: prcZona.nombre, uso_suelo: prcZona.uso, densidad: prcZona.densidad, superficie_predial_minima_m2: prcZona.predial_min, constructibilidad: prcZona.constructibilidad, fuente: prcZona.fuente }, null, 2)}${notaPredial}${notaSubdivision}`
+    ? `\n\nNORMATIVA OFICIAL DEL PLAN REGULADOR (AUTORITATIVA — úsala tal cual en plan_regulador y en tu análisis, NO la inventes):\n${JSON.stringify(normativaParaPrompt(prcZona), null, 2)}\nSi un parámetro NO aparece arriba, deja ese campo de plan_regulador en null: no escribas "no informado", "no disponible" ni frases parecidas. En NINGÚN texto expliques de dónde provienen estos datos ni cómo se identificó la zona.${notaPredial}${notaSubdivision}`
     : ''
 
   // FIX 30-oct: el valor que VE el cliente es valor_uf + remodelación +
@@ -1388,9 +1389,8 @@ RESPONDE SOLO con JSON válido en UNA SOLA LÍNEA sin saltos dentro de strings:
         // Predio menor al predial mínimo: el mínimo rige para NUEVAS subdivisiones.
         // Un predio ya inscrito mantiene sus derechos (demoler y reponer UNA vivienda);
         // solo queda inhabilitado para proyecto inmobiliario. Texto fijo, sin dramatismo.
-        const obsBase = prcZona.no_subdivisible
-          ? `Zona no subdivisible (${prcZona.nombre || prcZona.zona}) · fuente: Plan Regulador.`
-          : `Superficie predial mínima ~${prcZona.predial_min} m² · fuente: Plan Regulador${prcZona.fuente === 'ordenanza' ? ' (Ordenanza)' : ''}.`
+        // FIX 9-dic: sin predial mínimo conocido ya no sale "~null m²".
+        const obsBase = obsBasePredial(prcZona)
         parsed.plan_regulador = {
           ...(parsed.plan_regulador || {}),
           zona: prcZona.zona,
@@ -1457,6 +1457,11 @@ RESPONDE SOLO con JSON válido en UNA SOLA LÍNEA sin saltos dentro de strings:
       } else if (!parsed.potencial_desarrollo) {
         parsed.potencial_desarrollo = { aplica: false }
       }
+
+      // FIX 9-dic: lo último antes de responder — sacar del bloque Plan Regulador los
+      // textos internos ("no informado en la normativa entregada", "identificación
+      // heurística", ceros). Va DESPUÉS del potencial de desarrollo, que lee densidad_max.
+      if (parsed.plan_regulador) parsed.plan_regulador = limpiarPlanRegulador(parsed.plan_regulador)
 
       parsed.ajustes = ajustesExtra
       parsed.alertas = alertas
