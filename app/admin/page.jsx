@@ -178,7 +178,7 @@ function Banner({ estado }) {
   if (estado === 'ok') return <div style={S.banner('#e7f7ec', '#15803d')}>✅ Cambios guardados. Ya están activos en las próximas tasaciones.</div>
   if (estado === 'clave') return <div style={S.banner('#fdeaea', '#b91c1c')}>❌ Contraseña incorrecta. Los cambios no se guardaron.</div>
   if (estado === 'sintoken') return <div style={S.banner('#fff4e5', '#b45309')}>⚠️ Falta configurar la clave de acceso de Vercel en el servidor (VERCEL_API_TOKEN).</div>
-  if (estado === 'error') return <div style={S.banner('#fdeaea', '#b91c1c')}>❌ No se pudo guardar (error al escribir en Vercel). Revisá la clave de acceso e intentá de nuevo.</div>
+  if (estado === 'error') return <div style={S.banner('#fdeaea', '#b91c1c')}>❌ No se pudo guardar (error al escribir en Vercel). Revisa la clave de acceso e intenta de nuevo.</div>
   return null
 }
 
@@ -205,7 +205,7 @@ export default async function AdminPage({ searchParams }) {
   return (
     <div style={S.page}>
       <h1 style={S.h1}>Ajustes de valorización</h1>
-      <p style={S.sub}>Estos valores ajustan el precio final de una propiedad. Cambialos cuando lo necesites y guardá al final con tu contraseña.</p>
+      <p style={S.sub}>Estos valores ajustan el precio final de una propiedad. Cámbialos cuando lo necesites y guarda al final con tu contraseña.</p>
 
       <Banner estado={sp.estado} />
 

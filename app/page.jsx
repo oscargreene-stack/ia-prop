@@ -2099,7 +2099,7 @@ function OfertasMapa({ ofertas, centro }) {
           <div ref={mapRef} style={{ width: '100%', height: full ? 'auto' : 360, flex: full ? 1 : 'none', borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', overflow: 'hidden' }} />
           {!full && <button onClick={() => setFull(true)} title="Ver a pantalla completa" style={{ position: 'absolute', top: 10, right: 10, border: 'none', background: 'rgba(0,0,0,0.6)', color: '#fff', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', fontSize: 13 }}>⛶ Ampliar</button>}
         </div>
-        <div style={{ fontSize: 12, color: '#9a9a9a', marginTop: 6 }}>Avisos vigentes en portales. Tocá un pin azul o una fila para ver la foto y el enlace al aviso.</div>
+        <div style={{ fontSize: 12, color: '#9a9a9a', marginTop: 6 }}>Avisos vigentes en portales. Toca un pin azul o una fila para ver la foto y el enlace al aviso.</div>
         <div style={{ marginTop: 10, maxHeight: 280, overflow: 'auto', borderRadius: 10, border: '1px solid rgba(255,255,255,0.1)' }}>
           {ofertas.map((o, i) => (
             <div key={i} onClick={() => setSel(o)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, padding: '9px 12px', borderBottom: i < ofertas.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none', cursor: 'pointer' }}>
@@ -2255,8 +2255,8 @@ function VentasMapa({ ventas, titulo, centro }) {
           const maxU = ufs.length ? Math.max(...ufs) : 0
           const recientes = [...arr].sort((a, b) => (a.fecha < b.fecha ? 1 : -1)).slice(0, 5)
           const items = recientes.map((v, idx) => `<div class="fc-cl-item" data-i="${idx}" style="display:flex;justify-content:space-between;gap:10px;padding:5px 4px;cursor:pointer;border-radius:6px;background:#f6f6f6;margin-bottom:3px"><span style="color:#1a1a1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px">${v.dir || 'Venta'}</span><span style="font-weight:700;white-space:nowrap">${fmtK(v.uf)} UF</span></div>`).join('')
-          const mas = arr.length > 5 ? `<div style="color:#888;font-size:11px;margin-top:4px">+${arr.length - 5} ventas más · acercá el mapa para separarlas</div>` : ''
-          return `<div style="font-family:Arial,sans-serif;font-size:13px;color:#1a1a1a;max-width:250px"><div style="font-weight:700;color:#c0392b;margin-bottom:4px">${arr.length} ventas en esta zona</div><div>Mediana: <b>${fmtK(med(ufs))} UF</b> <span style="color:#888">(${fmtK(minU)}–${fmtK(maxU)})</span></div>${um2.length ? `<div>UF/m²: <b>${med(um2)}</b> mediana</div>` : ''}<div style="margin-top:6px;border-top:1px solid #eee;padding-top:6px"><div style="font-size:11px;color:#2563eb;margin-bottom:4px">Tocá una propiedad para ver su ficha:</div>${items}${mas}</div></div>`
+          const mas = arr.length > 5 ? `<div style="color:#888;font-size:11px;margin-top:4px">+${arr.length - 5} ventas más · acerca el mapa para separarlas</div>` : ''
+          return `<div style="font-family:Arial,sans-serif;font-size:13px;color:#1a1a1a;max-width:250px"><div style="font-weight:700;color:#c0392b;margin-bottom:4px">${arr.length} ventas en esta zona</div><div>Mediana: <b>${fmtK(med(ufs))} UF</b> <span style="color:#888">(${fmtK(minU)}–${fmtK(maxU)})</span></div>${um2.length ? `<div>UF/m²: <b>${med(um2)}</b> mediana</div>` : ''}<div style="margin-top:6px;border-top:1px solid #eee;padding-top:6px"><div style="font-size:11px;color:#2563eb;margin-bottom:4px">Toca una propiedad para ver su ficha:</div>${items}${mas}</div></div>`
         }
         const render = () => {
           clearMk()
@@ -2337,7 +2337,7 @@ function VentasMapa({ ventas, titulo, centro }) {
           <div ref={mapRef} style={{ width: '100%', height: full ? 'auto' : 360, flex: full ? 1 : 'none', borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', overflow: 'hidden' }} />
           {!full && <button onClick={() => setFull(true)} title="Ver a pantalla completa" style={{ position: 'absolute', top: 10, right: 10, border: 'none', background: 'rgba(0,0,0,0.6)', color: '#fff', borderRadius: 8, padding: '6px 10px', cursor: 'pointer', fontSize: 13 }}>⛶ Ampliar</button>}
         </div>
-        <div style={{ fontSize: 12, color: '#9a9a9a', marginTop: 6 }}>Tocá una pastilla en el mapa, o una fila de la lista de abajo, para ver la ficha de la propiedad. Con ⛶ lo ves a pantalla completa.</div>
+        <div style={{ fontSize: 12, color: '#9a9a9a', marginTop: 6 }}>Toca un precio en el mapa, o una fila de la lista de abajo, para ver la ficha de la propiedad. Con ⛶ lo ves a pantalla completa.</div>
         <div style={{ marginTop: 10, maxHeight: 280, overflow: 'auto', borderRadius: 10, border: '1px solid rgba(255,255,255,0.1)' }}>
           {ventas.map((v, i) => (
             <div key={i} onClick={() => setSel(v)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, padding: '9px 12px', borderBottom: i < ventas.length - 1 ? '1px solid rgba(255,255,255,0.06)' : 'none', cursor: 'pointer' }}>
@@ -2571,7 +2571,7 @@ function FormComprador({ onBack }) {
         <a className="back-btn" href="https://c2cprops.com" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',textDecoration:'none'}}>←</a>
         <div>
           <div style={{ fontWeight: 700, fontSize: 18 }}>Isidora · Asesora de Compra</div>
-          <div style={{ fontSize: 13, color: '#8a8a8a' }}>Contame qué buscás y te digo el precio real del sector</div>
+          <div style={{ fontSize: 13, color: '#8a8a8a' }}>Cuéntame qué buscas y te digo el precio real del sector</div>
         </div>
       </div>
       <div style={sec}>
@@ -2606,7 +2606,7 @@ function FormComprador({ onBack }) {
         <div style={row}>{FC_CARACT.map((c) => <div key={c.id} style={chip(caract.includes(c.id))} onClick={() => toggle(caract, setCaract, c.id)}>{c.label}</div>)}</div>
       </div>
       <div style={sec}>
-        <div style={lbl}>¿Dónde buscás?</div>
+        <div style={lbl}>¿Dónde buscas?</div>
         <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
           <div style={chip(sectorMode === 'comuna')} onClick={() => setSectorMode('comuna')}>📍 Por comunas</div>
           <div style={chip(sectorMode === 'mapa')} onClick={() => setSectorMode('mapa')}>🗺️ Dibujar en el mapa</div>
@@ -2624,7 +2624,7 @@ function FormComprador({ onBack }) {
           </div>
         ) : (
           <div>
-            <div style={{ fontSize: 13, color: '#9a9a9a', marginBottom: 8 }}>Tocá el mapa para ir marcando los vértices del sector; cerrá el polígono tocando de nuevo el primer punto. ¿Te equivocaste? Usá «Borrar y redibujar» para limpiar el mapa y empezar de nuevo.</div>
+            <div style={{ fontSize: 13, color: '#9a9a9a', marginBottom: 8 }}>Toca el mapa para ir marcando los vértices del sector; cierra el polígono tocando de nuevo el primer punto. ¿Te equivocaste? Usa «Borrar y redibujar» para limpiar el mapa y empezar de nuevo.</div>
             <div ref={mapRef} style={{ width: '100%', height: 380, borderRadius: 12, border: '1px solid rgba(255,255,255,0.12)', overflow: 'hidden' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 8 }}>
               <span style={{ fontSize: 13, color: polygon ? 'var(--gold-light)' : '#8a8a8a' }}>{polygon && polygon.length >= 3 ? '✓ Sector marcado' : 'Sin sector marcado'}</span>
@@ -2678,7 +2678,7 @@ function FormComprador({ onBack }) {
       {typing && <div style={{ marginTop: 16, color: '#8a8a8a', fontSize: 14 }}>Isidora está escribiendo…</div>}
       {enviado && !loading && (
         <div style={{ display: 'flex', gap: 8, marginTop: 18 }}>
-          <input value={pregunta} onChange={(e) => setPregunta(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') enviarPregunta() }} placeholder="Preguntale lo que quieras a Isidora…" style={{ ...inp, flex: 1 }} />
+          <input value={pregunta} onChange={(e) => setPregunta(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') enviarPregunta() }} placeholder="Pregúntale lo que quieras a Isidora…" style={{ ...inp, flex: 1 }} />
           <button onClick={enviarPregunta} style={{ padding: '0 18px', borderRadius: 12, border: 'none', background: 'var(--gold)', color: '#1a1a1a', fontWeight: 700, cursor: 'pointer' }}>→</button>
         </div>
       )}
