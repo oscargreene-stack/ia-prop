@@ -81,6 +81,36 @@
   .conf-media{background:#2a2010;color:#d4a844;border:1px solid #7a6020;}
   .conf-baja{background:var(--red-dim);color:var(--red);border:1px solid var(--red);}
   .analisis-text{font-size:12px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);padding-top:12px;}
+  /* Tarjeta de tasación: secciones, filas del desglose, plan regulador, factores y recomendación.
+     page.jsx usaba estas clases pero no tenían estilos: la tarjeta se veía como texto plano. */
+  .tasacion-rol{font-size:11px;color:var(--text3);font-family:monospace;letter-spacing:.5px;margin-bottom:4px;}
+  .tas-section{border-top:1px solid var(--border);margin-top:16px;padding-top:14px;}
+  .tas-section-title{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px;}
+  .tas-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+  .tas-row:last-child{border-bottom:none;}
+  .tas-row > div:first-child{min-width:0;flex:1;}
+  .tas-row-label{font-size:13px;color:var(--text);line-height:1.4;}
+  .tas-row-calc{font-size:11px;color:var(--text3);line-height:1.45;margin-top:2px;}
+  .tas-row-val{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;}
+  .tas-row-val.pos{color:var(--green);}
+  .tas-row-val.neg{color:var(--red);}
+  .tas-row.tas-row-total{border-top:1px solid var(--gold-dim);border-bottom:none;margin-top:4px;padding-top:11px;align-items:baseline;}
+  .tas-row-total .tas-row-label{font-weight:600;color:var(--gold-light);}
+  .tas-row-total .tas-row-val{font-size:15px;color:var(--gold-light);}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-bottom:10px;}
+  .plan-item{background:rgba(255,255,255,.03);border-radius:8px;padding:10px 12px;}
+  .plan-label{font-size:10px;color:var(--text3);margin-bottom:3px;}
+  .plan-val{font-size:13px;color:var(--text);font-weight:500;line-height:1.35;}
+  .plan-impacto{font-size:12px;color:var(--gold-light);line-height:1.6;background:rgba(200,169,110,.08);border-left:2px solid var(--gold-dim);border-radius:0 6px 6px 0;padding:8px 12px;margin-bottom:8px;}
+  .plan-obs{font-size:11.5px;color:var(--text2);line-height:1.6;}
+  .factores-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;}
+  .factor{font-size:12px;color:var(--text);line-height:1.5;border-radius:8px;padding:8px 12px;border-left:2px solid var(--border2);background:rgba(255,255,255,.03);}
+  .factor.pos{border-left-color:var(--green);background:rgba(90,184,122,.08);}
+  .factor.neg{border-left-color:var(--red);background:rgba(217,96,76,.08);}
+  .tas-recomendacion{background:rgba(200,169,110,.08);border:1px solid var(--gold-dim);border-radius:10px;padding:14px 16px;margin-top:16px;}
+  .tas-reco-title{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px;}
+  .tas-reco-text{font-size:13px;color:var(--text);line-height:1.65;}
+  .tasacion-card .analisis-text{margin-top:16px;}
   .comp-mini{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
   .comp-mini-item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.025);border-radius:7px;padding:8px 12px;font-size:12px;}
   .comp-mini-addr{color:var(--text2);flex:1;}
