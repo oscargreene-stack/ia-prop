@@ -75,6 +75,22 @@ console.log('\n5) BLOQUE COMPLETO — el caso del departamento de Luis Carrera')
   ok('un bloque nulo no rompe', limpiarPlanRegulador(null) === null)
 }
 
+console.log('\n5b) BLOQUE CON DATOS OFICIALES — el caso de La Llavería 1779 (lo que se ve en producción)')
+{
+  const obs = 'Superficie predial mínima ~500 m² · fuente: Plan Regulador (Ordenanza). El mínimo rige para nuevas subdivisiones: este predio ya está subdividido e inscrito, por lo que puede demolerse y construirse una vivienda nueva. No es apto para proyecto inmobiliario (subdivisión o más de una vivienda).'
+  const canon = 'Terreno bajo el predial mínimo: apto para reponer una vivienda, no para proyecto inmobiliario.'
+  const pr = limpiarPlanRegulador({
+    zona: 'U-PVEV/E-Ab3', nombre_zona: 'U-PVEV/E-Ab3',
+    uso_suelo: 'Residencial (vivienda), según zonificación comunal de Vitacura; uso específico no detallado en la ordenanza consultada',
+    altura_max_pisos: 0, coef_constructibilidad: 0.8, coef_ocupacion_suelo: 'No informado en la normativa entregada',
+    densidad_max: 'No informada en la normativa entregada', superficie_predial_minima_m2: 500, observaciones: obs, impacto_valor: canon,
+  })
+  ok('los datos oficiales no se tocan (constructibilidad 0.8, predial 500)', pr.coef_constructibilidad === 0.8 && pr.superficie_predial_minima_m2 === 500, { pr })
+  ok('los textos fijos del sistema quedan intactos', pr.observaciones === obs && pr.impacto_valor === canon, { pr })
+  ok('ocupación de suelo y densidad sin dato -> null', pr.coef_ocupacion_suelo === null && pr.densidad_max === null)
+  ok('uso de suelo sin la coletilla, y sin el 0 de altura', pr.uso_suelo === 'Residencial (vivienda), según zonificación comunal de Vitacura' && pr.altura_max_pisos === null, { pr })
+}
+
 console.log('\n6) COLINA')
 {
   ok('Colina tiene código SII 14201 (verificado en Data Inmobiliaria)', COD_COMUNA[normalizaComuna('Colina')] === 14201)
