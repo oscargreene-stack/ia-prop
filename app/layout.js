@@ -20,7 +20,7 @@ const GATE_SCRIPT = `
     var overlay = document.createElement("div");
     overlay.style.cssText = "position:fixed;inset:0;z-index:999999;background:#0a0a0b;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:24px;";
     overlay.innerHTML = '<div style="font-size:20px;color:#f5f0e6;font-weight:500;">C2C</div>' +
-      '<div style="font-size:13px;color:#b8b3a7;margin-bottom:6px;">Sitio en preparación — ingresá la clave</div>' +
+      '<div style="font-size:13px;color:#b8b3a7;margin-bottom:6px;">Sitio en preparación — ingresa la clave</div>' +
       '<input id="c2cGatePass" type="password" placeholder="Clave" style="padding:12px 14px;border-radius:10px;border:1px solid rgba(245,240,230,0.2);background:#131316;color:#fff;font-size:15px;width:220px;text-align:center;" />' +
       '<div id="c2cGateErr" style="color:#e57676;font-size:12px;min-height:16px;"></div>' +
       '<button id="c2cGateBtn" style="padding:11px 22px;border-radius:10px;border:none;background:#c9a86a;color:#0a0a0b;font-weight:600;cursor:pointer;">Entrar</button>';
